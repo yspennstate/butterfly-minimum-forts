@@ -1,0 +1,1291 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,tikz}
+\usepackage{array}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\lv}[1]{\lfloor\log_2 #1\rfloor}
+\title[Small forts of butterfly graphs]{Small forts of butterfly graphs in two-neighbour bootstrap percolation}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+In two-neighbour bootstrap percolation a graph is filled from a set
+of occupied vertices exactly when the remaining vertices contain no
+fort, a nonempty set each of whose vertices has at most one
+neighbour outside it. We prove that the smallest forts of the
+butterfly graph of height \(n\), a finite box of the
+Diestel--Leader graph \(\mathrm{DL}(2,2)\), have
+\(2^{\lfloor (n+1)/2\rfloor}+2^{\lceil (n+1)/2\rceil}-2\) vertices
+and are unions of two binary trees joined by an edge. We also find
+the forts with two more vertices and show that none has exactly one
+more. The proof uses an inequality for weighted counts on the two
+end levels. It also shows that large boxes are filled when the
+initial density exceeds \(1-1/(2\sqrt2)\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+\phantomsection\label{def:perc}In two-neighbour bootstrap
+percolation on a graph, the vertices of an initial set are occupied,
+and a vacant vertex becomes occupied once at least two of its
+neighbours are occupied. Balogh, Peres and Pete
+\cite{BPP} studied the general rule with threshold \(k\) on trees and
+on Cayley graphs, and used the following obstruction
+\cite[Definition~1.1]{BPP}: a connected set in which every vertex has
+at most \(k-1\) neighbours outside the set can never receive an
+occupied vertex if it starts vacant. We take \(k=2\) throughout and
+drop the connectedness. We determine the smallest such obstructions
+in the butterfly graphs.
+
+\begin{definition}\label{def:fort}
+A \emph{fort} of a graph \(G\) is a nonempty set \(F\) of vertices
+such that every vertex of \(F\) has at most one neighbour outside
+\(F\).
+\end{definition}
+
+For example, two adjacent vertices of a \(4\)-cycle form a fort,
+since each of them has one neighbour outside, while two opposite
+vertices do not.
+
+A fort that is vacant at the start stays vacant, and on a finite
+graph the set of vertices that are still vacant when the process
+stops is either empty or a fort. Hence a finite graph is filled
+exactly when the initially vacant set contains no fort, and the
+smallest forts govern the probability of failure when vacant vertices
+are rare. The word fort is also used in zero forcing, with a
+different condition: there no vertex outside the set may have exactly
+one neighbour in it (see Abiad and Ghasemi Nezhad \cite{AG}). The
+zero forcing number of the butterfly was found by Ferrero,
+Grigorious, Kalinowski, Ryan and Stephen \cite{FGKRS}; it does not
+concern the sets studied here.
+
+\phantomsection\label{def:butterfly}The \emph{butterfly} \(B_n\) of
+height \(n\ge 1\) has the vertices \((h,x)\) with
+\(h\in\{0,1,\dots,n\}\) and \(x=(x_0,\dots,x_{n-1})\in\{0,1\}^n\).
+\phantomsection\label{def:unit}For \(0\le h<n\) the vertex \((h,x)\)
+is joined to \((h+1,x)\) and to \((h+1,x+e_h)\), where \(e_h\) is the
+\(h\)-th unit vector and addition is modulo \(2\). We call \(h\) the
+level of \((h,x)\). The two end levels have degree \(2\). The
+other levels have degree \(4\).
+\phantomsection\label{def:DL}The graphs \(B_n\) are the finite boxes
+of the Diestel--Leader graph \(\mathrm{DL}(2,2)\), whose vertices are
+the pairs \((h,x)\) with \(h\in\mathbb Z\) and
+\(x\colon\mathbb Z\to\{0,1\}\) of finite support, with the same
+adjacency. It is a Cayley graph of the lamplighter group
+\(\mathbb Z_2\wr\mathbb Z\).
+
+\phantomsection\label{def:sn}Put
+\[
+ s_n=2^{\lfloor (n+1)/2\rfloor}+2^{\lceil (n+1)/2\rceil}-2 .
+\]
+\phantomsection\label{def:central}Call a level
+\(t\in\{0,\dots,n-1\}\) \emph{central} if \(t+1\) equals
+\(\lfloor (n+1)/2\rfloor\) or \(\lceil (n+1)/2\rceil\). There is one
+central level when \(n\) is odd and there are two when \(n\) is even.
+The sets \(T_{vw}\) and \(H\) in the theorem are built from complete
+binary trees and are defined in Section~\ref{sec:sets};
+Figures~\ref{fig:T} and~\ref{fig:H} show one of each.
+
+\begin{theorem}\label{thm:main}
+Let \(n\ge 1\).
+\begin{enumerate}
+\item The smallest forts of \(B_n\) have \(s_n\) vertices. They are
+exactly the sets \(T_{vw}\), where \(vw\) is an edge between a central
+level \(t\) and the level \(t+1\). Their number is
+\phantomsection\label{def:cn}\(c_n=2^{n+1}\) if \(n\) is odd and
+\(c_n=2^{n+2}\) if \(n\) is even.
+\item If \(n\ge 3\), then \(B_n\) has no fort with \(s_n+1\)
+vertices.
+\item If \(n\ge 4\), then the forts of \(B_n\) with \(s_n+2\) vertices
+are exactly the sets \(H(Q;u,u',z,z')\) of
+Definition~\ref{def:H}. Their number is \(4c_n\), and none of them
+contains a smaller fort.
+\end{enumerate}
+\end{theorem}
+
+In words, the cheapest way to block the process is to leave vacant a
+tree that reaches the bottom level and a tree that reaches the top
+level, joined in the middle. Equivalently, the largest sets from which
+\(B_n\) is not filled have \((n+1)2^n-s_n\) vertices.
+
+\phantomsection\label{def:Rn}Let each vertex of \(B_n\) be occupied
+at the start with probability \(p\), independently of the others, let
+\(q=1-p\), and let \(R_n(p)\) be the probability that \(B_n\) is
+filled.
+
+\begin{corollary}\label{cor:expansion}
+For every fixed\phantomsection\label{def:O} \(n\ge 4\), as \(q\to 0\),
+\[
+ 1-R_n(1-q)=c_n q^{s_n}+4c_n q^{s_n+2}+O\bigl(q^{s_n+3}\bigr).
+\]
+\end{corollary}
+
+\phantomsection\label{def:pc}For an infinite graph \(G\), the
+critical probability \(p(G,2)\) is the infimum of the densities \(p\)
+at which the whole graph is eventually occupied with positive
+probability \cite{BPP}.
+
+\begin{corollary}\label{cor:boxes}
+For all \(n\ge1\) and \(0\le q\le1\),
+\[
+ 1-R_n(1-q)\le\bigl(2\sqrt2\,q\bigr)^{n+1}.
+\]
+Hence \(R_n(p)\to1\) as \(n\to\infty\) if
+\(p>1-1/(2\sqrt2)=0.646\ldots\).
+\end{corollary}
+
+For the infinite graph a direct argument does better. A vertex of
+\(\mathrm{DL}(2,2)\) has two neighbours above it, so a vertex of a
+fort has at least one of them in the fort. Hence a fort contains,
+from each of its vertices, a path which climbs one level at each step
+for ever. The paths of this kind which start at a given vertex form a
+binary tree. If \(q\le1/2\), then this tree has almost surely no
+infinite path of vacant vertices, and therefore
+\begin{equation}\label{eq:half}
+ p(\mathrm{DL}(2,2),2)\le\tfrac12 .
+\end{equation}
+Balogh, Peres and Pete \cite[Section~5]{BPP} point out that it is not
+known\phantomsection\label{def:DLr} whether \(p(\mathrm{DL}(r,r),r)\) vanishes;
+\(\mathrm{DL}(2,2)\) with \(r=2\) is the first case. It bears on their
+question, recorded as Question~7.42 by Lyons and Peres \cite{LP},
+whether\phantomsection\label{def:pk} a group is amenable exactly when \(p(G,k)\in\{0,1\}\) for all
+its Cayley graphs \(G\) and all \(k\). Our results do not decide it.
+
+Sets that can never be taken over also appear in the study of local
+majority processes. Flocchini's survey \cite[Section~3.4]{Fl}
+describes the immune subgraphs introduced by Peleg and reports that
+Kr\'alovi\v{c} and Ru\v{z}i\v{c}ka studied the smallest immune
+subgraphs and related indices for several networks, butterflies among
+them. Minimum irreversible dynamos of butterflies under majority rules,
+that is, smallest initial sets from which the whole graph is filled, were
+studied by Luccio, Pagli and Sanossian~\cite{LPS} and by Flocchini,
+Kr\'alovi\v{c}, Roncato, Ru\v{z}i\v{c}ka and Santoro~\cite{FKRRS}.
+Under a majority rule the number of occupied neighbours that a
+vertex needs depends on its degree; with simple majority, for
+instance, one neighbour suffices at an end level of \(B_n\). Sets
+defined by a majority rule therefore differ from the forts considered
+here.
+
+Section~\ref{sec:sets} defines the sets in the theorem.
+Section~\ref{sec:weights} proves the inequality for the end levels and
+deduces a lower bound for every level of a fort.
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof} and the
+two corollaries in Section~\ref{sec:consequences}.
+Section~\ref{sec:computations} reports exhaustive searches for small
+heights, and Section~\ref{sec:open} lists open problems.
+
+\section{Forts in the butterfly}\label{sec:sets}
+
+\phantomsection\label{def:alpha}Let \(F\) be a set of vertices of
+\(B_n\) and \(v\) a vertex. The neighbours of \(v\) one level below
+and one level above are its lower and upper neighbours, and
+\(\alpha(v)\) and \(\beta(v)\) are the numbers of those that lie in
+\(F\). Counting degrees shows that a nonempty \(F\) is a fort if and
+only if every \(v\in F\) satisfies \(\beta(v)\ge 1\) at level \(0\),
+\(\alpha(v)\ge 1\) at level \(n\), and \(\alpha(v)+\beta(v)\ge 3\) at
+the levels in between. It follows that a fort meets every level.
+
+For \(0\le h<n\) the four vertices \((h,x)\), \((h,x+e_h)\),
+\((h+1,x)\), \((h+1,x+e_h)\) span a \(4\)-cycle, called a block, and
+the edges between levels \(h\) and \(h+1\) are divided among these
+blocks. Thus two vertices of level \(h\ge1\) have either the same two
+lower neighbours or none in common, the first case occurring when
+their strings differ at most in the coordinate \(h-1\). For upper
+neighbours the coordinate is \(h\).
+
+\phantomsection\label{def:rho}The map
+\(\rho(h,x)=(n-h,(x_{n-1},\dots,x_0))\) is an automorphism of \(B_n\)
+which exchanges lower and upper neighbours.
+
+For a vertex\phantomsection\label{def:cones} \(v=(t,x)\) let
+\begin{align*}
+ D(v)&=\{(h,y): h\le t,\ y_i=x_i \text{ for } i\notin\{h,\dots,t-1\}\},\\
+ U(v)&=\{(h,y): h\ge t,\ y_i=x_i \text{ for } i\notin\{t,\dots,h-1\}\}.
+\end{align*}
+Then \(D(v)\) is a complete binary tree with root \(v\) and leaves on
+level \(0\), having \(2^{t-h}\) vertices on level \(h\), and
+\(U(v)=\rho(D(\rho v))\) is the corresponding tree upwards, with
+\(2^{h-t}\) vertices on level \(h\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.900cm,y=0.900cm]
+\draw[line width=1.3pt] (0,0)--(0,1);
+\draw[line width=0.3pt,black!35] (0,0)--(1,1);
+\draw[line width=0.3pt,black!35] (1,0)--(1,1);
+\draw[line width=1.3pt] (1,0)--(0,1);
+\draw[line width=0.3pt,black!35] (2,0)--(2,1);
+\draw[line width=0.3pt,black!35] (2,0)--(3,1);
+\draw[line width=0.3pt,black!35] (3,0)--(3,1);
+\draw[line width=0.3pt,black!35] (3,0)--(2,1);
+\draw[line width=0.3pt,black!35] (4,0)--(4,1);
+\draw[line width=0.3pt,black!35] (4,0)--(5,1);
+\draw[line width=0.3pt,black!35] (5,0)--(5,1);
+\draw[line width=0.3pt,black!35] (5,0)--(4,1);
+\draw[line width=0.3pt,black!35] (6,0)--(6,1);
+\draw[line width=0.3pt,black!35] (6,0)--(7,1);
+\draw[line width=0.3pt,black!35] (7,0)--(7,1);
+\draw[line width=0.3pt,black!35] (7,0)--(6,1);
+\draw[line width=1.3pt] (0,1)--(0,2);
+\draw[line width=0.3pt,black!35] (0,1)--(2,2);
+\draw[line width=0.3pt,black!35] (1,1)--(1,2);
+\draw[line width=0.3pt,black!35] (1,1)--(3,2);
+\draw[line width=0.3pt,black!35] (2,1)--(2,2);
+\draw[line width=0.3pt,black!35] (2,1)--(0,2);
+\draw[line width=0.3pt,black!35] (3,1)--(3,2);
+\draw[line width=0.3pt,black!35] (3,1)--(1,2);
+\draw[line width=0.3pt,black!35] (4,1)--(4,2);
+\draw[line width=0.3pt,black!35] (4,1)--(6,2);
+\draw[line width=0.3pt,black!35] (5,1)--(5,2);
+\draw[line width=0.3pt,black!35] (5,1)--(7,2);
+\draw[line width=0.3pt,black!35] (6,1)--(6,2);
+\draw[line width=0.3pt,black!35] (6,1)--(4,2);
+\draw[line width=0.3pt,black!35] (7,1)--(7,2);
+\draw[line width=0.3pt,black!35] (7,1)--(5,2);
+\draw[line width=1.3pt] (0,2)--(0,3);
+\draw[line width=1.3pt] (0,2)--(4,3);
+\draw[line width=0.3pt,black!35] (1,2)--(1,3);
+\draw[line width=0.3pt,black!35] (1,2)--(5,3);
+\draw[line width=0.3pt,black!35] (2,2)--(2,3);
+\draw[line width=0.3pt,black!35] (2,2)--(6,3);
+\draw[line width=0.3pt,black!35] (3,2)--(3,3);
+\draw[line width=0.3pt,black!35] (3,2)--(7,3);
+\draw[line width=0.3pt,black!35] (4,2)--(4,3);
+\draw[line width=0.3pt,black!35] (4,2)--(0,3);
+\draw[line width=0.3pt,black!35] (5,2)--(5,3);
+\draw[line width=0.3pt,black!35] (5,2)--(1,3);
+\draw[line width=0.3pt,black!35] (6,2)--(6,3);
+\draw[line width=0.3pt,black!35] (6,2)--(2,3);
+\draw[line width=0.3pt,black!35] (7,2)--(7,3);
+\draw[line width=0.3pt,black!35] (7,2)--(3,3);
+\filldraw[fill=black,draw=black] (0,0) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,0) circle (2.1pt);
+\node[left] at (-0.35,0) {\scriptsize $0$};
+\filldraw[fill=black,draw=black] (0,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,1) circle (2.1pt);
+\node[left] at (-0.35,1) {\scriptsize $1$};
+\filldraw[fill=black,draw=black] (0,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,2) circle (2.1pt);
+\node[left] at (-0.35,2) {\scriptsize $2$};
+\filldraw[fill=black,draw=black] (0,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,3) circle (2.1pt);
+\filldraw[fill=black,draw=black] (4,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,3) circle (2.1pt);
+\node[left] at (-0.35,3) {\scriptsize $3$};
+\node[below] at (0,-0.15) {\scriptsize $000$};
+\node[below] at (1,-0.15) {\scriptsize $100$};
+\node[below] at (2,-0.15) {\scriptsize $010$};
+\node[below] at (3,-0.15) {\scriptsize $110$};
+\node[below] at (4,-0.15) {\scriptsize $001$};
+\node[below] at (5,-0.15) {\scriptsize $101$};
+\node[below] at (6,-0.15) {\scriptsize $011$};
+\node[below] at (7,-0.15) {\scriptsize $111$};
+\end{tikzpicture}
+\caption{A smallest fort of \(B_3\), with \(s_3=6\) vertices (black). Level numbers are on the left and the strings \(x_0x_1x_2\) below. The fort is \(T_{vw}\) for \(v=(1,000)\) and \(w=(2,000)\): a binary tree going down from \(v\), another going up from \(w\), and the edge \(vw\).}
+\label{fig:T}
+\end{figure}
+
+\begin{definition}\label{def:T}
+For an edge \(vw\) of \(B_n\) with \(v\) on level \(t\) and \(w\) on
+level \(t+1\) let \(T_{vw}=D(v)\cup U(w)\).
+\end{definition}
+
+For \(n=1\) these sets are the four edges of the \(4\)-cycle \(B_1\).
+
+The tree \(D(v)\) has \(2^{t+1}-1\) vertices, the tree \(U(w)\) has
+\(2^{n-t}-1\), and they lie on different levels. So
+\(|T_{vw}|=2^{t+1}+2^{n-t}-2\), which equals \(s_n\) when \(t\) is
+central.
+
+\begin{definition}\label{def:H}
+Let \(n\ge 3\) and let \(t\) be central, so that \(1\le t\le n-2\).
+Let \(Q\) be a block between levels \(t\) and \(t+1\), with lower
+vertices \(v,v'\) and upper vertices \(w,w'\). Choose a lower
+neighbour \(u\) of \(v\), a lower neighbour \(u'\) of \(v'\), an upper
+neighbour \(z\) of \(w\) and an upper neighbour \(z'\) of \(w'\). Let
+\[
+ H(Q;u,u',z,z')=Q\cup D(u)\cup D(u')\cup U(z)\cup U(z').
+\]
+\end{definition}
+
+The strings of \(v\) and \(v'\) differ in the coordinate \(t\), hence
+so do those of \(u\) and \(u'\), and this coordinate is constant on
+\(D(u)\). So \(D(u)\) and \(D(u')\) are disjoint, and likewise
+\(U(z)\) and \(U(z')\). Consequently
+\[
+ |H(Q;u,u',z,z')|=4+2(2^{t}-1)+2(2^{n-t-1}-1)=2^{t+1}+2^{n-t}
+ =s_n+2 .
+\]
+There are \(2^{n-1}\) blocks between two consecutive levels and
+\(16\) choices of \(u,u',z,z'\), which give \(2^{n+3}\) different
+sets for each central level. The number of vertices on level \(0\) is
+\(2^{t}\), so different central levels give different sets.
+Figure~\ref{fig:H} shows one of these sets for \(n=4\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.720cm,y=1.000cm]
+\draw[line width=1.3pt] (0,0)--(0,1);
+\draw[line width=0.3pt,black!35] (0,0)--(1,1);
+\draw[line width=0.3pt,black!35] (1,0)--(1,1);
+\draw[line width=0.3pt,black!35] (1,0)--(0,1);
+\draw[line width=1.3pt] (2,0)--(2,1);
+\draw[line width=0.3pt,black!35] (2,0)--(3,1);
+\draw[line width=0.3pt,black!35] (3,0)--(3,1);
+\draw[line width=0.3pt,black!35] (3,0)--(2,1);
+\draw[line width=0.3pt,black!35] (4,0)--(4,1);
+\draw[line width=0.3pt,black!35] (4,0)--(5,1);
+\draw[line width=0.3pt,black!35] (5,0)--(5,1);
+\draw[line width=0.3pt,black!35] (5,0)--(4,1);
+\draw[line width=0.3pt,black!35] (6,0)--(6,1);
+\draw[line width=0.3pt,black!35] (6,0)--(7,1);
+\draw[line width=0.3pt,black!35] (7,0)--(7,1);
+\draw[line width=0.3pt,black!35] (7,0)--(6,1);
+\draw[line width=0.3pt,black!35] (8,0)--(8,1);
+\draw[line width=0.3pt,black!35] (8,0)--(9,1);
+\draw[line width=0.3pt,black!35] (9,0)--(9,1);
+\draw[line width=0.3pt,black!35] (9,0)--(8,1);
+\draw[line width=0.3pt,black!35] (10,0)--(10,1);
+\draw[line width=0.3pt,black!35] (10,0)--(11,1);
+\draw[line width=0.3pt,black!35] (11,0)--(11,1);
+\draw[line width=0.3pt,black!35] (11,0)--(10,1);
+\draw[line width=0.3pt,black!35] (12,0)--(12,1);
+\draw[line width=0.3pt,black!35] (12,0)--(13,1);
+\draw[line width=0.3pt,black!35] (13,0)--(13,1);
+\draw[line width=0.3pt,black!35] (13,0)--(12,1);
+\draw[line width=0.3pt,black!35] (14,0)--(14,1);
+\draw[line width=0.3pt,black!35] (14,0)--(15,1);
+\draw[line width=0.3pt,black!35] (15,0)--(15,1);
+\draw[line width=0.3pt,black!35] (15,0)--(14,1);
+\draw[line width=1.3pt] (0,1)--(0,2);
+\draw[line width=1.3pt] (0,1)--(2,2);
+\draw[line width=0.3pt,black!35] (1,1)--(1,2);
+\draw[line width=0.3pt,black!35] (1,1)--(3,2);
+\draw[line width=1.3pt] (2,1)--(2,2);
+\draw[line width=1.3pt] (2,1)--(0,2);
+\draw[line width=0.3pt,black!35] (3,1)--(3,2);
+\draw[line width=0.3pt,black!35] (3,1)--(1,2);
+\draw[line width=0.3pt,black!35] (4,1)--(4,2);
+\draw[line width=0.3pt,black!35] (4,1)--(6,2);
+\draw[line width=0.3pt,black!35] (5,1)--(5,2);
+\draw[line width=0.3pt,black!35] (5,1)--(7,2);
+\draw[line width=0.3pt,black!35] (6,1)--(6,2);
+\draw[line width=0.3pt,black!35] (6,1)--(4,2);
+\draw[line width=0.3pt,black!35] (7,1)--(7,2);
+\draw[line width=0.3pt,black!35] (7,1)--(5,2);
+\draw[line width=0.3pt,black!35] (8,1)--(8,2);
+\draw[line width=0.3pt,black!35] (8,1)--(10,2);
+\draw[line width=0.3pt,black!35] (9,1)--(9,2);
+\draw[line width=0.3pt,black!35] (9,1)--(11,2);
+\draw[line width=0.3pt,black!35] (10,1)--(10,2);
+\draw[line width=0.3pt,black!35] (10,1)--(8,2);
+\draw[line width=0.3pt,black!35] (11,1)--(11,2);
+\draw[line width=0.3pt,black!35] (11,1)--(9,2);
+\draw[line width=0.3pt,black!35] (12,1)--(12,2);
+\draw[line width=0.3pt,black!35] (12,1)--(14,2);
+\draw[line width=0.3pt,black!35] (13,1)--(13,2);
+\draw[line width=0.3pt,black!35] (13,1)--(15,2);
+\draw[line width=0.3pt,black!35] (14,1)--(14,2);
+\draw[line width=0.3pt,black!35] (14,1)--(12,2);
+\draw[line width=0.3pt,black!35] (15,1)--(15,2);
+\draw[line width=0.3pt,black!35] (15,1)--(13,2);
+\draw[line width=1.3pt] (0,2)--(0,3);
+\draw[line width=0.3pt,black!35] (0,2)--(4,3);
+\draw[line width=0.3pt,black!35] (1,2)--(1,3);
+\draw[line width=0.3pt,black!35] (1,2)--(5,3);
+\draw[line width=1.3pt] (2,2)--(2,3);
+\draw[line width=0.3pt,black!35] (2,2)--(6,3);
+\draw[line width=0.3pt,black!35] (3,2)--(3,3);
+\draw[line width=0.3pt,black!35] (3,2)--(7,3);
+\draw[line width=0.3pt,black!35] (4,2)--(4,3);
+\draw[line width=0.3pt,black!35] (4,2)--(0,3);
+\draw[line width=0.3pt,black!35] (5,2)--(5,3);
+\draw[line width=0.3pt,black!35] (5,2)--(1,3);
+\draw[line width=0.3pt,black!35] (6,2)--(6,3);
+\draw[line width=0.3pt,black!35] (6,2)--(2,3);
+\draw[line width=0.3pt,black!35] (7,2)--(7,3);
+\draw[line width=0.3pt,black!35] (7,2)--(3,3);
+\draw[line width=0.3pt,black!35] (8,2)--(8,3);
+\draw[line width=0.3pt,black!35] (8,2)--(12,3);
+\draw[line width=0.3pt,black!35] (9,2)--(9,3);
+\draw[line width=0.3pt,black!35] (9,2)--(13,3);
+\draw[line width=0.3pt,black!35] (10,2)--(10,3);
+\draw[line width=0.3pt,black!35] (10,2)--(14,3);
+\draw[line width=0.3pt,black!35] (11,2)--(11,3);
+\draw[line width=0.3pt,black!35] (11,2)--(15,3);
+\draw[line width=0.3pt,black!35] (12,2)--(12,3);
+\draw[line width=0.3pt,black!35] (12,2)--(8,3);
+\draw[line width=0.3pt,black!35] (13,2)--(13,3);
+\draw[line width=0.3pt,black!35] (13,2)--(9,3);
+\draw[line width=0.3pt,black!35] (14,2)--(14,3);
+\draw[line width=0.3pt,black!35] (14,2)--(10,3);
+\draw[line width=0.3pt,black!35] (15,2)--(15,3);
+\draw[line width=0.3pt,black!35] (15,2)--(11,3);
+\draw[line width=1.3pt] (0,3)--(0,4);
+\draw[line width=1.3pt] (0,3)--(8,4);
+\draw[line width=0.3pt,black!35] (1,3)--(1,4);
+\draw[line width=0.3pt,black!35] (1,3)--(9,4);
+\draw[line width=1.3pt] (2,3)--(2,4);
+\draw[line width=1.3pt] (2,3)--(10,4);
+\draw[line width=0.3pt,black!35] (3,3)--(3,4);
+\draw[line width=0.3pt,black!35] (3,3)--(11,4);
+\draw[line width=0.3pt,black!35] (4,3)--(4,4);
+\draw[line width=0.3pt,black!35] (4,3)--(12,4);
+\draw[line width=0.3pt,black!35] (5,3)--(5,4);
+\draw[line width=0.3pt,black!35] (5,3)--(13,4);
+\draw[line width=0.3pt,black!35] (6,3)--(6,4);
+\draw[line width=0.3pt,black!35] (6,3)--(14,4);
+\draw[line width=0.3pt,black!35] (7,3)--(7,4);
+\draw[line width=0.3pt,black!35] (7,3)--(15,4);
+\draw[line width=0.3pt,black!35] (8,3)--(8,4);
+\draw[line width=0.3pt,black!35] (8,3)--(0,4);
+\draw[line width=0.3pt,black!35] (9,3)--(9,4);
+\draw[line width=0.3pt,black!35] (9,3)--(1,4);
+\draw[line width=0.3pt,black!35] (10,3)--(10,4);
+\draw[line width=0.3pt,black!35] (10,3)--(2,4);
+\draw[line width=0.3pt,black!35] (11,3)--(11,4);
+\draw[line width=0.3pt,black!35] (11,3)--(3,4);
+\draw[line width=0.3pt,black!35] (12,3)--(12,4);
+\draw[line width=0.3pt,black!35] (12,3)--(4,4);
+\draw[line width=0.3pt,black!35] (13,3)--(13,4);
+\draw[line width=0.3pt,black!35] (13,3)--(5,4);
+\draw[line width=0.3pt,black!35] (14,3)--(14,4);
+\draw[line width=0.3pt,black!35] (14,3)--(6,4);
+\draw[line width=0.3pt,black!35] (15,3)--(15,4);
+\draw[line width=0.3pt,black!35] (15,3)--(7,4);
+\filldraw[fill=black,draw=black] (0,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,0) circle (2.1pt);
+\filldraw[fill=black,draw=black] (2,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (9,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (10,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (11,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (12,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (13,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (14,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (15,0) circle (2.1pt);
+\node[left] at (-0.35,0) {\scriptsize $0$};
+\filldraw[fill=black,draw=black] (0,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,1) circle (2.1pt);
+\filldraw[fill=black,draw=black] (2,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (9,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (10,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (11,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (12,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (13,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (14,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (15,1) circle (2.1pt);
+\node[left] at (-0.35,1) {\scriptsize $1$};
+\filldraw[fill=black,draw=black] (0,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,2) circle (2.1pt);
+\filldraw[fill=black,draw=black] (2,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (9,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (10,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (11,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (12,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (13,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (14,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (15,2) circle (2.1pt);
+\node[left] at (-0.35,2) {\scriptsize $2$};
+\filldraw[fill=black,draw=black] (0,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,3) circle (2.1pt);
+\filldraw[fill=black,draw=black] (2,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (9,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (10,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (11,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (12,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (13,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (14,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (15,3) circle (2.1pt);
+\node[left] at (-0.35,3) {\scriptsize $3$};
+\filldraw[fill=black,draw=black] (0,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,4) circle (2.1pt);
+\filldraw[fill=black,draw=black] (2,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,4) circle (2.1pt);
+\filldraw[fill=black,draw=black] (8,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (9,4) circle (2.1pt);
+\filldraw[fill=black,draw=black] (10,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (11,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (12,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (13,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (14,4) circle (2.1pt);
+\filldraw[fill=white,draw=black] (15,4) circle (2.1pt);
+\node[left] at (-0.35,4) {\scriptsize $4$};
+\node[below] at (0,-0.15) {\scriptsize $0000$};
+\node[below] at (1,-0.15) {\scriptsize $1000$};
+\node[below] at (2,-0.15) {\scriptsize $0100$};
+\node[below] at (3,-0.15) {\scriptsize $1100$};
+\node[below] at (4,-0.15) {\scriptsize $0010$};
+\node[below] at (5,-0.15) {\scriptsize $1010$};
+\node[below] at (6,-0.15) {\scriptsize $0110$};
+\node[below] at (7,-0.15) {\scriptsize $1110$};
+\node[below] at (8,-0.15) {\scriptsize $0001$};
+\node[below] at (9,-0.15) {\scriptsize $1001$};
+\node[below] at (10,-0.15) {\scriptsize $0101$};
+\node[below] at (11,-0.15) {\scriptsize $1101$};
+\node[below] at (12,-0.15) {\scriptsize $0011$};
+\node[below] at (13,-0.15) {\scriptsize $1011$};
+\node[below] at (14,-0.15) {\scriptsize $0111$};
+\node[below] at (15,-0.15) {\scriptsize $1111$};
+\end{tikzpicture}
+\caption{A fort \(H(Q;u,u',z,z')\) of \(B_4\), with \(s_4+2=12\) vertices. The block \(Q\) is the \(4\)-cycle between levels \(1\) and \(2\). Below it hang the one-vertex trees at \(u\) and \(u'\); above it stand two binary trees of height \(1\).}
+\label{fig:H}
+\end{figure}
+
+\begin{lemma}\label{lem:minimal}
+Let \(F\) be a fort which spans a connected subgraph and in which
+every vertex has exactly one neighbour outside \(F\). Then \(F\)
+contains no other fort.
+\end{lemma}
+
+\begin{proof}
+Let \(G\subseteq F\) be a fort and \(g\in G\). The neighbour of \(g\)
+outside \(F\) lies outside \(G\), so every neighbour of \(g\) in
+\(F\) belongs to \(G\). Since \(F\) is connected, \(G=F\).
+\end{proof}
+
+\begin{lemma}\label{lem:examples}
+The sets \(T_{vw}\) and \(H(Q;u,u',z,z')\) are forts which contain no
+other fort.
+\end{lemma}
+
+\begin{proof}
+Both sets are connected, and by Lemma~\ref{lem:minimal} it suffices
+that every vertex has exactly one neighbour outside the set. A vertex
+of \(D(v)\) other than \(v\) has all its lower neighbours in \(D(v)\)
+and exactly one of its upper neighbours. The root \(v\) has its lower
+neighbours in \(D(v)\), and of its upper neighbours exactly one, \(w\),
+lies in \(T_{vw}\). The trees \(U(w)\) are treated by \(\rho\).
+
+In \(H=H(Q;u,u',z,z')\) a vertex of \(D(u)\) below \(u\) has its lower
+neighbours in \(D(u)\) and one upper neighbour in \(D(u)\); the other
+upper neighbour is not in \(D(u')\), because of the coordinate \(t\).
+The vertex \(u\) has exactly one upper neighbour in \(H\), namely
+\(v\), since the other one differs from \(v\) in the coordinate
+\(t-1\). The vertex \(v\) has both upper neighbours in \(Q\) and
+exactly one lower neighbour, \(u\), in \(H\). The same applies to
+\(u'\) and \(v'\), and the upper half follows by \(\rho\).
+\end{proof}
+
+\section{Weights on the end levels}\label{sec:weights}
+
+\phantomsection\label{def:lambda}For a fort \(G\) of \(B_m\), where
+\(m\ge1\), let
+\[
+ \lambda_0(G)=\sum_{v\in G,\ v \text{ on level }0}\bigl(3-\beta(v)\bigr),
+ \qquad
+ \lambda_m(G)=\sum_{v\in G,\ v \text{ on level }m}\bigl(3-\alpha(v)\bigr),
+\]
+with \(\alpha,\beta\) computed for \(G\). Every term is \(1\) or
+\(2\).
+
+\begin{lemma}\label{lem:weights}
+For every fort \(G\) of \(B_m\),
+\[
+ \lv{\lambda_0(G)}+\lv{\lambda_m(G)}\ge m+1 .
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on \(m\).
+
+\emph{The case \(m=1\).}\phantomsection\label{def:mu} The graph \(B_1\) is a \(4\)-cycle. If
+\(G\) has \(\mu\) vertices on level \(0\) and \(\nu\) on level \(1\),
+then \(\mu,\nu\in\{1,2\}\), \(\lambda_0=\mu(3-\nu)\) and
+\(\lambda_1=\nu(3-\mu)\). For \((\mu,\nu)=(1,1),(2,1),(1,2),(2,2)\)
+the pair \((\lambda_0,\lambda_1)\) is \((2,2)\), \((4,1)\),
+\((1,4)\), \((2,2)\), and in each case the left side equals \(2\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.900cm,y=0.900cm]
+\draw[line width=1.3pt] (0,0)--(0,1);
+\draw[line width=1.3pt] (0,0)--(1,1);
+\draw[line width=1.3pt] (1,0)--(1,1);
+\draw[line width=1.3pt] (1,0)--(0,1);
+\draw[line width=0.3pt,black!35,densely dashed] (2,0)--(2,1);
+\draw[line width=0.3pt,black!35,densely dashed] (2,0)--(3,1);
+\draw[line width=0.3pt,black!35,densely dashed] (3,0)--(3,1);
+\draw[line width=0.3pt,black!35,densely dashed] (3,0)--(2,1);
+\draw[line width=0.3pt,black!35,densely dashed] (4,0)--(4,1);
+\draw[line width=0.3pt,black!35,densely dashed] (4,0)--(5,1);
+\draw[line width=0.3pt,black!35,densely dashed] (5,0)--(5,1);
+\draw[line width=0.3pt,black!35,densely dashed] (5,0)--(4,1);
+\draw[line width=0.3pt,black!35,densely dashed] (6,0)--(6,1);
+\draw[line width=0.3pt,black!35,densely dashed] (6,0)--(7,1);
+\draw[line width=0.3pt,black!35,densely dashed] (7,0)--(7,1);
+\draw[line width=0.3pt,black!35,densely dashed] (7,0)--(6,1);
+\draw[line width=1.3pt] (0,1)--(0,2);
+\draw[line width=0.3pt,black!35] (0,1)--(2,2);
+\draw[line width=1.3pt] (1,1)--(1,2);
+\draw[line width=0.3pt,black!35] (1,1)--(3,2);
+\draw[line width=0.3pt,black!35] (2,1)--(2,2);
+\draw[line width=0.3pt,black!35] (2,1)--(0,2);
+\draw[line width=0.3pt,black!35] (3,1)--(3,2);
+\draw[line width=0.3pt,black!35] (3,1)--(1,2);
+\draw[line width=0.3pt,black!35] (4,1)--(4,2);
+\draw[line width=0.3pt,black!35] (4,1)--(6,2);
+\draw[line width=0.3pt,black!35] (5,1)--(5,2);
+\draw[line width=0.3pt,black!35] (5,1)--(7,2);
+\draw[line width=0.3pt,black!35] (6,1)--(6,2);
+\draw[line width=0.3pt,black!35] (6,1)--(4,2);
+\draw[line width=0.3pt,black!35] (7,1)--(7,2);
+\draw[line width=0.3pt,black!35] (7,1)--(5,2);
+\draw[line width=1.3pt] (0,2)--(0,3);
+\draw[line width=1.3pt] (0,2)--(4,3);
+\draw[line width=1.3pt] (1,2)--(1,3);
+\draw[line width=1.3pt] (1,2)--(5,3);
+\draw[line width=0.3pt,black!35] (2,2)--(2,3);
+\draw[line width=0.3pt,black!35] (2,2)--(6,3);
+\draw[line width=0.3pt,black!35] (3,2)--(3,3);
+\draw[line width=0.3pt,black!35] (3,2)--(7,3);
+\draw[line width=0.3pt,black!35] (4,2)--(4,3);
+\draw[line width=0.3pt,black!35] (4,2)--(0,3);
+\draw[line width=0.3pt,black!35] (5,2)--(5,3);
+\draw[line width=0.3pt,black!35] (5,2)--(1,3);
+\draw[line width=0.3pt,black!35] (6,2)--(6,3);
+\draw[line width=0.3pt,black!35] (6,2)--(2,3);
+\draw[line width=0.3pt,black!35] (7,2)--(7,3);
+\draw[line width=0.3pt,black!35] (7,2)--(3,3);
+\filldraw[fill=black,draw=black] (0,0) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,0) circle (2.1pt);
+\node[left] at (-0.35,0) {\scriptsize $0$};
+\filldraw[fill=black,draw=black] (0,1) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (2,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (4,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (6,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[left] at (-0.35,1) {\scriptsize $1$};
+\filldraw[fill=black,draw=black] (0,2) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,2) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (2,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,2) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (4,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,2) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (6,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,2) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[left] at (-0.35,2) {\scriptsize $2$};
+\filldraw[fill=black,draw=black] (0,3) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,3) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (2,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,3) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=black,draw=black] (4,3) circle (2.1pt);
+\filldraw[fill=black,draw=black] (5,3) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\filldraw[fill=white,draw=black] (6,3) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,3) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[left] at (-0.35,3) {\scriptsize $3$};
+\node[below] at (0,-0.15) {\scriptsize $000$};
+\node[below] at (1,-0.15) {\scriptsize $100$};
+\node[below] at (2,-0.15) {\scriptsize $010$};
+\node[below] at (3,-0.15) {\scriptsize $110$};
+\node[below] at (4,-0.15) {\scriptsize $001$};
+\node[below] at (5,-0.15) {\scriptsize $101$};
+\node[below] at (6,-0.15) {\scriptsize $011$};
+\node[below] at (7,-0.15) {\scriptsize $111$};
+\end{tikzpicture}
+\caption{The splitting in the proof of Lemma~\ref{lem:weights} for \(m=3\). Deleting level \(0\) and the dashed edges leaves the copies \(K_0\) (circles) and \(K_1\) (squares) of \(B_2\). For the fort \(G\) in black, each \(G_i\) has bottom weight \(2\) and top weight \(4\), while \(\lambda_0(G)=2\) and \(\lambda_3(G)=8\): the two top weights add up and \(\lfloor\log_2 2\rfloor+\lfloor\log_2 8\rfloor=4\).}
+\label{fig:split}
+\end{figure}
+
+\phantomsection\label{def:halves}\emph{Splitting the graph.} Let
+\(m\ge2\), and see Figure~\ref{fig:split}. For \(i=0,1\) let
+\(K_i\) be the subgraph of \(B_m\) on the levels \(1,\dots,m\) spanned
+by the vertices with \(x_0=i\). It is a copy of \(B_{m-1}\), and
+\(G_i=G\cap K_i\) is empty or a fort of \(K_i\), because passing to a
+subgraph cannot create neighbours outside the set. The lower
+neighbours of a vertex of level \(m\) lie in the same copy, so
+\(\lambda_m(G)\) is the sum of the two top weights of \(G_0\) and
+\(G_1\).
+
+For the bottom weights consider a block between levels \(0\) and
+\(1\) which meets \(G\), with \(\mu\) vertices of \(G\) below and
+\(\nu\) above. Its two upper vertices lie one in \(K_0\) and one in
+\(K_1\). If \(\mu\ge1\) then \(\nu\ge1\), since a vertex of \(G\) on
+level \(0\) has \(\beta=\nu\). If \(\nu\ge1\) then \(\mu\ge1\), since
+a vertex \(g\) of \(G\) on level \(1\) has \(\alpha(g)=\mu\) and
+\(\beta(g)\le2\). Hence \(\mu,\nu\in\{1,2\}\), and the block
+contributes \(\mu(3-\nu)\) to \(\lambda_0(G)\). To the bottom weight
+of \(G_i\) it contributes \(3-\beta(g)\le\alpha(g)=\mu\) if its upper
+vertex \(g\) in \(K_i\) belongs to \(G\), and nothing otherwise.
+Therefore the bottom weight of each \(G_i\) is at most
+\(\lambda_0(G)\). If one of \(G_0,G_1\) is empty, then \(\nu=1\) in
+every such block, the block contributes \(2\mu\) to \(\lambda_0(G)\),
+and the bottom weight of the other one is at most
+\(\lambda_0(G)/2\).
+
+\emph{One part empty.} In that case, say \(G_1=\emptyset\), induction applied to \(G_0\)
+gives the claim: its top weight is \(\lambda_m(G)\), and its bottom
+weight is at most \(\lambda_0(G)/2\), so the sum of the two logarithms
+for \(G\) exceeds that for \(G_0\) by at least one.
+
+\phantomsection\label{def:tau}\emph{Both parts nonempty.} Suppose that both are nonempty and write \(\tau_i\) and \(\sigma_i\)
+for the integer parts of the binary logarithms of the top and bottom
+weights of \(G_i\). By induction \(\tau_i+\sigma_i\ge m\), and we may
+assume \(\tau_0\ge\tau_1\). If \(\tau_0>\tau_1\), then
+\(\lv{\lambda_m(G)}\ge\tau_0\) and
+\(\lv{\lambda_0(G)}\ge\sigma_1\ge m-\tau_1\ge m-\tau_0+1\). If
+\(\tau_0=\tau_1\), then \(\lambda_m(G)\ge 2^{\tau_0+1}\) and
+\(\lv{\lambda_0(G)}\ge\sigma_0\ge m-\tau_0\). In both cases the two
+logarithms add up to at least \(m+1\).
+\end{proof}
+
+\phantomsection\label{def:ct}For \(0\le t<n\) define \(c_t(h)=2^{t-h}\)
+if \(h\le t\) and \(c_t(h)=2^{h-t-1}\) if \(h>t\). These are the
+numbers of vertices of \(T_{vw}\) on the levels of \(B_n\), and
+\[
+ \sum_{h=0}^{n}c_t(h)=2^{t+1}+2^{n-t}-2 .
+\]
+
+\begin{proposition}\label{prop:profile}
+\phantomsection\label{def:nh}Let \(F\) be a fort of \(B_n\) and let
+\(n_h\) be the number of its vertices on level \(h\). Then there is
+\(t\in\{0,\dots,n-1\}\) with \(n_h\ge c_t(h)\) for all \(h\).
+\end{proposition}
+
+\begin{proof}
+We first show that for \(0\le h<h'\le n\)
+\begin{equation}\label{eq:pair}
+ \lv{n_h}+\lv{n_{h'}}\ge h'-h-1 .
+\end{equation}
+This is clear if \(h'=h+1\). If \(h'=h+2\), take \(f\in F\) on level
+\(h+1\); then \(\alpha(f)+\beta(f)\ge3\), so \(n_h\ge2\) or
+\(n_{h+2}\ge2\). Let \(h'\ge h+3\) and \(m=h'-h-2\). The vertices on
+the levels \(h+1,\dots,h'-1\) whose strings have prescribed
+coordinates outside \(\{h+1,\dots,h'-2\}\) span\phantomsection\label{def:K} a copy \(K\) of
+\(B_m\). Choose such a copy which meets \(F\). Then \(G=F\cap K\) is a
+fort of \(K\). A vertex \(y\in G\) on the bottom level of \(K\) has
+both its upper neighbours in \(K\), so it has the same \(\beta\) in
+\(K\) as in \(B_n\), and it has at least \(3-\beta(y)\) lower
+neighbours in \(F\), on level \(h\). Different bottom vertices of
+\(K\) have no lower neighbour in common. Hence
+\(n_h\ge\lambda_0(G)\), and in the same way
+\(n_{h'}\ge\lambda_m(G)\). Now \eqref{eq:pair} follows from
+Lemma~\ref{lem:weights}.
+
+\phantomsection\label{def:ah}Put \(a_h=\lv{n_h}\), which is
+meaningful since \(n_h\ge1\). By \eqref{eq:pair}, and trivially when
+\(h'\le h\), we have \(h'-1-a_{h'}\le a_h+h\) for all \(h,h'\). So
+there is an integer \(t\) with \(0\le t\le n-1\) and
+\[
+ h'-1-a_{h'}\le t\le a_h+h \qquad\text{for all }h,h' .
+\]
+The right inequality gives \(a_h\ge t-h\) and the left one
+\(a_{h'}\ge h'-1-t\), that is, \(n_h\ge c_t(h)\) on both sides of
+\(t\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{lemma}\label{lem:thin}
+Let \(F\) be a fort of \(B_n\) with exactly one vertex \(v\) on level
+\(t\) and exactly one vertex \(w\) on level \(t+1\). Then \(v\) and
+\(w\) are adjacent and \(F=T_{vw}\).
+\end{lemma}
+
+\begin{proof}
+If \(t=0\), then \(\beta(v)\ge1\). If \(t\ge1\), then
+\(\alpha(v)+\beta(v)\ge3\) with \(\beta(v)\le1\), so \(\alpha(v)=2\)
+and \(\beta(v)=1\). In both cases \(w\) is adjacent to \(v\). We show
+by downward induction that \(F\) and \(D(v)\) agree on every level
+\(h\le t\). Let this hold on level \(h\), where \(1\le h\le t\). Every
+vertex of \(F\) on level \(h\) has exactly one upper neighbour in
+\(F\): for \(h=t\) it is \(w\), and for \(h<t\) exactly one upper
+neighbour of a vertex of \(D(v)\) lies in \(D(v)\). Hence it has
+\(\alpha=2\), and \(F\) contains all of \(D(v)\) on level \(h-1\).
+Conversely, a vertex of \(F\) on level \(h-1\) has \(\beta\ge1\), so
+it is a lower neighbour of a vertex of \(D(v)\) and belongs to
+\(D(v)\). The levels above \(t\) are treated by applying \(\rho\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(F\) be a fort and let \(t\) be as in
+Proposition~\ref{prop:profile}. Then
+\begin{equation}\label{eq:size}
+ |F|\ge 2^{t+1}+2^{n-t}-2\ge s_n .
+\end{equation}
+
+\emph{Part (1).} The sets \(T_{vw}\) with \(t\) central are forts of size \(s_n\)
+by Lemma~\ref{lem:examples}. If \(|F|=s_n\), then both inequalities
+in \eqref{eq:size} are equalities, so \(t\) is central and
+\(n_h=c_t(h)\) for all \(h\). In particular \(n_t=n_{t+1}=1\), and
+Lemma~\ref{lem:thin} applies. There are \(2^{n+1}\) edges between two
+consecutive levels. The set \(T_{vw}\) has \(2^t\) vertices on level
+\(0\), so it determines \(t\), and then \(v\) and \(w\) are its only
+vertices on levels \(t\) and \(t+1\). This gives the number
+\(c_n\).
+
+\emph{Parts (2) and (3).} \phantomsection\label{def:k}Let \(|F|=s_n+k\), where
+\(k=1\) and \(n\ge3\), or \(k=2\) and \(n\ge4\). The level \(t\) is
+central: the number \(2^{a}+2^{n+1-a}\) is a convex function of \(a\),
+and passing from a central value of \(a=t+1\) to the nearest
+non-central one raises it by at least \(2^{(n-1)/2}\) if \(n\) is odd,
+and by at least \(3\cdot 2^{n/2-1}\) if \(n\) is even; in both cases
+the increase exceeds \(k\). Thus \(1\le t\le n-2\).
+\phantomsection\label{def:dh}Put \(d_h=n_h-c_t(h)\). Then \(d_h\ge0\)
+and \(\sum_h d_h=k\).
+
+If \(d_t=d_{t+1}=0\), Lemma~\ref{lem:thin} gives \(F=T_{vw}\) and
+\(|F|=s_n\), which is false. The map \(\rho\) replaces \(t\) by
+\(n-1-t\), which is again central, and exchanges \(d_t\) and
+\(d_{t+1}\); so we may assume \(d_t\ge d_{t+1}\) and \(d_t\ge1\).
+
+Suppose that \(d_{t+1}=0\) and let \(w\) be the vertex of \(F\) on
+level \(t+1\). A vertex of \(F\) on level \(t\) has \(\beta\le1\),
+hence \(\alpha=2\) and \(\beta=1\), so it is a lower neighbour of
+\(w\). Therefore \(n_t=1+d_t\le2\), that is, \(d_t=1\), and the two
+vertices of \(F\) on level \(t\) are the lower neighbours \(v,v'\) of
+\(w\). They differ in the coordinate \(t\), so their four lower
+neighbours are distinct and all lie in \(F\). Thus \(n_{t-1}\ge4\).
+But \(n_{t-1}=2+d_{t-1}\le 2+k-d_t\le3\). This contradiction proves
+(2), since for \(k=1\) we always have \(d_{t+1}=0\).
+
+It remains to treat \(k=2\) and \(d_t=d_{t+1}=1\). Then \(d_h=0\) for
+the other \(h\), so \(F\) has two vertices on each of the levels
+\(t-1\), \(t\), \(t+1\), \(t+2\). Let \(v,v'\) be those on level
+\(t\). Suppose first that \(\beta(v)=\beta(v')=1\). Then
+\(\alpha(v)=\alpha(v')=2\), and as \(n_{t-1}=2\) the two vertices have
+the same lower neighbours, so their strings differ in the coordinate
+\(t-1\) only. They lie in different blocks between \(t\) and \(t+1\).
+Their upper neighbours \(w,w'\) in \(F\) are therefore distinct, make
+up level \(t+1\) of \(F\), and have \(\alpha=1\), hence \(\beta=2\).
+The strings of \(w\) and \(w'\) differ in the coordinate \(t-1\), so
+they have no common upper neighbour, and \(n_{t+2}\ge4\), which is
+false. So one of \(v,v'\), say \(v\), has \(\beta(v)=2\). Then level
+\(t+1\) of \(F\) consists of the upper neighbours \(w,w'\) of \(v\).
+As \(\beta(v')\ge1\), the vertex \(v'\) lies in the same block. Hence
+the levels \(t\) and \(t+1\) of \(F\) form a block \(Q\).
+
+Now \(\alpha(v)\ge1\) and \(\alpha(v')\ge1\), the lower neighbours of
+\(v\) and \(v'\) are different, and \(n_{t-1}=2\). So \(F\) has on
+level \(t-1\) exactly one lower neighbour \(u\) of \(v\) and one lower
+neighbour \(u'\) of \(v'\). We show by downward induction that on
+every level \(h\le t-1\) the set \(F\) agrees with \(D(u)\cup D(u')\).
+Let this hold on level \(h\), where \(1\le h\le t-1\). Every vertex of
+\(F\) on level \(h\) has exactly one upper neighbour in \(F\): for
+\(h=t-1\) this is \(v\) or \(v'\), and for \(h<t-1\) a vertex of
+\(D(u)\) has one upper neighbour in \(D(u)\) and none in \(D(u')\).
+Hence it has \(\alpha=2\), and \(F\) contains on level \(h-1\) all of
+\(D(u)\cup D(u')\). This accounts for
+\(2^{t-h+1}=c_t(h-1)=n_{h-1}\) vertices, so there is equality. By
+\(\rho\) the levels from \(t+2\) upwards agree with
+\(U(z)\cup U(z')\) for an upper neighbour \(z\) of \(w\) and an upper
+neighbour \(z'\) of \(w'\). Thus \(F=H(Q;u,u',z,z')\). Together with
+Lemma~\ref{lem:examples} and the count after
+Definition~\ref{def:H}, this proves (3).
+\end{proof}
+
+\section{Consequences}\label{sec:consequences}
+
+\begin{proof}[Proof of Corollary~\ref{cor:expansion}]
+The graph is not filled exactly when the initially vacant set contains
+a fort, hence a fort which is minimal for inclusion. Fix \(n\ge4\).
+By Theorem~\ref{thm:main} the minimal forts with at most \(s_n+2\)
+vertices are the \(c_n\) sets of size \(s_n\) and the \(4c_n\) sets of
+size \(s_n+2\). The sum of the probabilities that a given minimal fort
+is vacant is therefore
+\(c_nq^{s_n}+4c_nq^{s_n+2}+O(q^{s_n+3})\). The union of two forts is a
+fort. If \(F\ne F'\) are minimal forts of size at most \(s_n+2\), then
+\(F\cup F'\) has at least \(s_n+3\) vertices: it is strictly larger
+than each of them, it cannot have \(s_n+1\) vertices, and it cannot
+have \(s_n+2\) vertices because a fort of that size contains no
+smaller fort. So the probability that both \(F\) and \(F'\) are vacant
+is \(O(q^{s_n+3})\), and the claim follows by inclusion and exclusion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:boxes}]
+Suppose that the vacant set of \(B_n\) contains a fort \(F\). By
+Proposition~\ref{prop:profile} there is \(t\) with \(n_0\ge2^{t}\) and
+\(n_n\ge2^{n-t-1}\), so one of \(n_0\) and \(n_n\) is at least
+\(2^{(n-1)/2}\). A vertex of \(F\) below level \(n\) has an upper
+neighbour in \(F\). Hence from every vertex of \(F\) on level \(0\)
+there starts a vacant path which climbs one level at each step and
+ends on level \(n\). \phantomsection\label{def:N}Let \(N\) be the
+number of vertices on level \(0\) from which such a path of vacant
+vertices starts. There are \(2^n\) climbing paths from each of the
+\(2^n\) vertices, and each is vacant with probability \(q^{n+1}\), so
+\(\mathbb E N\le 4^nq^{n+1}\). By Markov's inequality
+\[
+ \mathbb P\bigl(N\ge 2^{(n-1)/2}\bigr)\le 4^nq^{n+1}2^{-(n-1)/2}.
+\]
+The reflection \(\rho\) gives the same bound for level \(n\), and twice
+this bound equals \((2\sqrt2\,q)^{n+1}\).
+\end{proof}
+
+\begin{remark}
+The smallest forts have order \(2^{n/2}\) vertices, but a smallest
+set from which \(B_n\) is filled has \(2^n\). This follows from the
+perimeter argument familiar from the square grid. Give each vertex of
+an end level two further neighbours which are never occupied, so that
+every vertex has degree \(4\). Occupying a vertex with at least two
+occupied neighbours does not increase the number of edges joining
+occupied and vacant vertices. When \(B_n\) is full this number is
+\(4\cdot 2^{n}\), and at the start it is at most four times the number
+of occupied vertices. Conversely, \(B_n\) is filled from level \(0\),
+which has \(2^n\) vertices.
+\end{remark}
+
+\section{Computations}\label{sec:computations}
+
+The statements were compared with exhaustive searches. A fort can be
+moved by a translation \(x\mapsto x+y\) of all strings so that it
+contains \((h,0)\), where \(h\) is its lowest level. Starting from
+this vertex, a branch and bound search adds or excludes neighbours of
+vertices which still violate the fort condition, and it lists every
+inclusion-minimal fort up to a prescribed size. For \(1\le n\le8\) the
+forts with at most \(s_n\) vertices are the sets \(T_{vw}\). For
+\(4\le n\le 8\) the forts found with \(s_n+2\) vertices are the sets
+\(H(Q;u,u',z,z')\). For \(n=3\), where \(s_3=6\), there are \(96\)
+forts with \(8\) vertices: the \(64\) sets
+\(H(Q;u,u',z,z')\) and \(32\) sets \(T_{vw}\) with \(t\in\{0,2\}\).
+For \(4\le n\le7\) a search up to size \(s_n+4\) finds no minimal fort
+with \(s_n+3\) vertices, and none with \(s_n+4\) vertices except for
+\(n=5\), where there are \(128\).
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}\label{prob:critical}
+Is \(p(\mathrm{DL}(2,2),2)=0\)?
+\end{problem}
+
+This is the case \(r=2\) of the question in
+\cite[Section~5]{BPP}, and \eqref{eq:half} is the bound we have. A
+finite fort cannot exist in \(\mathrm{DL}(2,2)\), as the vertices on
+its highest level would have two neighbours outside it. The proof of
+\eqref{eq:half} uses only the climbing paths in a fort. For
+\(q>1/2\) a vacant vertex starts an infinite vacant path of this kind
+with positive probability, so paths alone cannot give more.
+
+\begin{problem}
+Does \(R_n(p)\to1\) hold for every \(p>0\)?
+\end{problem}
+
+A positive answer would answer Problem~\ref{prob:critical}, because
+every vertex of \(\mathrm{DL}(2,2)\) lies in a copy of \(B_n\) for
+every \(n\), and a vertex of a box which is filled from its own
+occupied vertices is eventually occupied. The proof of
+Corollary~\ref{cor:boxes} compares an expected number of paths, at
+most \(4^nq^{n+1}\), with the \(2^{(n-1)/2}\) vertices which a fort
+needs on an end level, and this bound no longer tends to zero when
+\(q>1/(2\sqrt2)\). To go further one seems to need the minimal forts
+of every size, while Theorem~\ref{thm:main} describes those of the
+two smallest sizes.
+
+\begin{problem}
+Which integers are sizes of inclusion-minimal forts of \(B_n\)?
+\end{problem}
+
+By Theorem~\ref{thm:main} and Lemma~\ref{lem:examples} the two
+smallest such sizes are \(s_n\) and \(s_n+2\) when \(n\ge4\). What is
+the third? The proof of Theorem~\ref{thm:main} distributes an excess
+of at most two vertices over the levels and excludes each case by
+hand. For a larger excess the level \(t\) of
+Proposition~\ref{prop:profile} need not be central, and the number of
+cases grows.
+
+\begin{problem}
+\phantomsection\label{def:bary}Let \(b\ge3\), and let
+\(B_n^{(b)}\) have the levels \(0,\dots,n\) of strings in
+\(\{0,\dots,b-1\}^n\), with \((h,x)\) joined to \((h+1,y)\) when \(x\)
+and \(y\) agree outside the coordinate \(h\). Call a nonempty set a
+fort if each of its vertices has at most \(b-1\) neighbours outside
+it. Are the smallest forts of the size
+\[
+ \min_{0\le t<n}\Bigl(\frac{b^{t+1}-1}{b-1}
+ +\frac{b^{n-t}-1}{b-1}\Bigr)
+\]
+of two complete \(b\)-ary trees joined by an edge, and which are
+they?
+\end{problem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.150cm,y=1.200cm]
+\draw[line width=1.3pt] (0,0)--(0,1);
+\draw[line width=0.3pt,black!35] (0,0)--(1,1);
+\draw[line width=0.3pt,black!35] (0,0)--(2,1);
+\draw[line width=1.3pt] (1,0)--(0,1);
+\draw[line width=0.3pt,black!35] (1,0)--(1,1);
+\draw[line width=0.3pt,black!35] (1,0)--(2,1);
+\draw[line width=0.3pt,black!35] (2,0)--(0,1);
+\draw[line width=0.3pt,black!35] (2,0)--(1,1);
+\draw[line width=0.3pt,black!35] (2,0)--(2,1);
+\draw[line width=0.3pt,black!35] (3,0)--(3,1);
+\draw[line width=0.3pt,black!35] (3,0)--(4,1);
+\draw[line width=0.3pt,black!35] (3,0)--(5,1);
+\draw[line width=0.3pt,black!35] (4,0)--(3,1);
+\draw[line width=0.3pt,black!35] (4,0)--(4,1);
+\draw[line width=0.3pt,black!35] (4,0)--(5,1);
+\draw[line width=0.3pt,black!35] (5,0)--(3,1);
+\draw[line width=0.3pt,black!35] (5,0)--(4,1);
+\draw[line width=0.3pt,black!35] (5,0)--(5,1);
+\draw[line width=0.3pt,black!35] (6,0)--(6,1);
+\draw[line width=0.3pt,black!35] (6,0)--(7,1);
+\draw[line width=0.3pt,black!35] (6,0)--(8,1);
+\draw[line width=0.3pt,black!35] (7,0)--(6,1);
+\draw[line width=0.3pt,black!35] (7,0)--(7,1);
+\draw[line width=0.3pt,black!35] (7,0)--(8,1);
+\draw[line width=0.3pt,black!35] (8,0)--(6,1);
+\draw[line width=0.3pt,black!35] (8,0)--(7,1);
+\draw[line width=0.3pt,black!35] (8,0)--(8,1);
+\draw[line width=1.3pt] (0,1)--(0,2);
+\draw[line width=1.3pt] (0,1)--(3,2);
+\draw[line width=0.3pt,black!35] (0,1)--(6,2);
+\draw[line width=0.3pt,black!35] (1,1)--(1,2);
+\draw[line width=0.3pt,black!35] (1,1)--(4,2);
+\draw[line width=0.3pt,black!35] (1,1)--(7,2);
+\draw[line width=0.3pt,black!35] (2,1)--(2,2);
+\draw[line width=0.3pt,black!35] (2,1)--(5,2);
+\draw[line width=0.3pt,black!35] (2,1)--(8,2);
+\draw[line width=0.3pt,black!35] (3,1)--(0,2);
+\draw[line width=0.3pt,black!35] (3,1)--(3,2);
+\draw[line width=0.3pt,black!35] (3,1)--(6,2);
+\draw[line width=0.3pt,black!35] (4,1)--(1,2);
+\draw[line width=0.3pt,black!35] (4,1)--(4,2);
+\draw[line width=0.3pt,black!35] (4,1)--(7,2);
+\draw[line width=0.3pt,black!35] (5,1)--(2,2);
+\draw[line width=0.3pt,black!35] (5,1)--(5,2);
+\draw[line width=0.3pt,black!35] (5,1)--(8,2);
+\draw[line width=0.3pt,black!35] (6,1)--(0,2);
+\draw[line width=0.3pt,black!35] (6,1)--(3,2);
+\draw[line width=0.3pt,black!35] (6,1)--(6,2);
+\draw[line width=0.3pt,black!35] (7,1)--(1,2);
+\draw[line width=0.3pt,black!35] (7,1)--(4,2);
+\draw[line width=0.3pt,black!35] (7,1)--(7,2);
+\draw[line width=0.3pt,black!35] (8,1)--(2,2);
+\draw[line width=0.3pt,black!35] (8,1)--(5,2);
+\draw[line width=0.3pt,black!35] (8,1)--(8,2);
+\filldraw[fill=black,draw=black] (0,0) circle (2.1pt);
+\filldraw[fill=black,draw=black] (1,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,0) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,0) circle (2.1pt);
+\node[left] at (-0.3,0) {\scriptsize $0$};
+\filldraw[fill=black,draw=black] (0,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (3,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,1) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,1) circle (2.1pt);
+\node[left] at (-0.3,1) {\scriptsize $1$};
+\filldraw[fill=black,draw=black] (0,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (1,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (2,2) circle (2.1pt);
+\filldraw[fill=black,draw=black] (3,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (4,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (5,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (6,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (7,2) circle (2.1pt);
+\filldraw[fill=white,draw=black] (8,2) circle (2.1pt);
+\node[left] at (-0.3,2) {\scriptsize $2$};
+\node[below] at (0,-0.12) {\scriptsize $00$};
+\node[below] at (1,-0.12) {\scriptsize $10$};
+\node[below] at (2,-0.12) {\scriptsize $20$};
+\node[below] at (3,-0.12) {\scriptsize $01$};
+\node[below] at (4,-0.12) {\scriptsize $11$};
+\node[below] at (5,-0.12) {\scriptsize $21$};
+\node[below] at (6,-0.12) {\scriptsize $02$};
+\node[below] at (7,-0.12) {\scriptsize $12$};
+\node[below] at (8,-0.12) {\scriptsize $22$};
+\end{tikzpicture}
+\caption{A smallest fort of \(B_2^{(3)}\) which is not a union of two trees: a vertex of level \(1\) with two of its three lower and two of its three upper neighbours. Each of its vertices has two neighbours outside it. The strings \(x_0x_1\) are written below.}
+\label{fig:ternary}
+\end{figure}
+
+Exhaustive search confirms this size for \(b=3\) with \(n\le5\), for
+\(b=4\) with \(2\le n\le4\), and for \(b=5\) with \(n=3\). For the odd
+heights tested every smallest fort is such a union of two trees, but
+for the even heights there are others: for \(b=3\) and \(n=2\) there
+are \(135\) smallest forts and only \(54\) unions of two trees. Figure~\ref{fig:ternary} shows one of the others. So the
+rigidity in Lemma~\ref{lem:thin} fails. The proof of
+Lemma~\ref{lem:weights} also uses that each side of a block has two
+vertices.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\section*{Code and data availability}
+The C++ programs used in Section~\ref{sec:computations}, the script which runs them and its output accompany the paper at \url{https://github.com/yspennstate/butterfly-minimum-forts}. The programs generate their inputs. The proofs do not depend on them. The computations reported here ran on a Mac mini. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{\large Declaration of generative AI use}
+Notes written by OpenAI Codex agents contain the two-tree
+construction, a proof of the lower bound \(s_n\) and of the
+description of equality for forts whose induced subgraph is a forest,
+exhaustive results for small heights, and the construction of the
+forts with \(s_n+2\) vertices. A Claude agent (Anthropic) proved the
+lower bound and the description of equality for all forts, by means
+of the inequality of Lemma~\ref{lem:weights}. OpenAI Codex agents
+audited that proof, and one of them enumerated all forts of heights
+one to three separately. An agent running Claude Sonnet 5.6
+(Anthropic) shortened the argument for the equality case, proved
+parts (2) and (3) of Theorem~\ref{thm:main}, the second term in
+Corollary~\ref{cor:expansion}, Corollary~\ref{cor:boxes}, the
+bound~\eqref{eq:half} and the remark on filling sets, wrote and ran
+the searches of Section~\ref{sec:computations}, searched the
+literature and wrote the manuscript. An agent running Claude Sonnet 5.5
+(Anthropic) re-derived the proofs by hand and checked the forts of
+height three over all subsets. The obstruction and the
+question on \(\mathrm{DL}(2,2)\) studied here come from the work of
+Balogh, Peres and Pete~\cite{BPP}. The author set the research
+direction. No formal proof assistant was used. The author takes full
+responsibility for the content.
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AG} A.~Abiad and S.~Ghasemi Nezhad, \emph{Fort abundance in zero forcing}, preprint, \href{https://arxiv.org/abs/2609.11754}{arXiv:2609.11754}, 2026.
+
+\bibitem{BPP} J.~Balogh, Y.~Peres and G.~Pete, Bootstrap percolation on infinite trees and non-amenable groups, \emph{Combin. Probab. Comput.} \textbf{15} (2006), 715--730. \href{https://arxiv.org/abs/math/0311125}{arXiv:math/0311125}.
+
+\bibitem{FGKRS} D.~Ferrero, C.~Grigorious, T.~Kalinowski, J.~Ryan and S.~Stephen, Minimum rank and zero forcing number for butterfly networks, \emph{J. Comb. Optim.} \textbf{37} (2019), 970--988. \href{https://arxiv.org/abs/1607.07522}{arXiv:1607.07522}.
+
+\bibitem{FKRRS} P.~Flocchini, R.~Kr\'alovi\v{c}, A.~Roncato, P.~Ru\v{z}i\v{c}ka and N.~Santoro, On time versus size for monotone dynamic monopolies in regular topologies, \emph{J. Discrete Algorithms} \textbf{1} (2003), 129--150.
+
+\bibitem{Fl} P.~Flocchini, Contamination and decontamination in majority-based systems, \emph{Journal of Cellular Automata} \textbf{4} (2009), 183--200.
+
+\bibitem{LPS} F.~Luccio, L.~Pagli and H.~Sanossian, Irreversible dynamos in butterflies, in: \emph{Proceedings of the 6th International Colloquium on Structural Information and Communication Complexity (SIROCCO)}, 1999, 204--218.
+
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\renewcommand{\arraystretch}{1.33}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+two-neighbour bootstrap percolation & Process in which a vertex with two occupied neighbours becomes occupied & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:perc]{\pageref*{def:perc}}}\\[4pt]
+fort, \(F\), \(G\) & Nonempty set each of whose vertices has at most one neighbour outside it, and the graph & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:fort]{\pageref*{def:fort}}}\\[4pt]
+\(B_n\), \(n\), \(h\), \(x\) & Butterfly, its height, a level and a binary string & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:butterfly]{\pageref*{def:butterfly}}}\\[4pt]
+\(e_h\) & Unit vector in the coordinate \(h\) & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:unit]{\pageref*{def:unit}}}\\[4pt]
+\(\mathrm{DL}(2,2)\), \(\mathbb Z_2\wr\mathbb Z\), \(\mathbb Z\) & Diestel--Leader graph, lamplighter group and the integers & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:DL]{\pageref*{def:DL}}}\\[4pt]
+\(s_n\) & Number of vertices of a smallest fort & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:sn]{\pageref*{def:sn}}}\\[4pt]
+central level, \(t\) & Level with \(t+1\) nearest to \((n+1)/2\) & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:central]{\pageref*{def:central}}}\\[4pt]
+\(c_n\) & Number of smallest forts & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:cn]{\pageref*{def:cn}}}\\[4pt]
+\(p\), \(q\), \(R_n(p)\) & Initial densities of occupied and vacant vertices, and the probability that \(B_n\) is filled & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:Rn]{\pageref*{def:Rn}}}\\[4pt]
+\(O\) & Order symbol for a bounded multiple & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:O]{\pageref*{def:O}}}\\[4pt]
+\(p(G,2)\) & Critical probability of an infinite graph at threshold two & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:pc]{\pageref*{def:pc}}}\\[4pt]
+\(\mathrm{DL}(r,r)\), \(r\) & Diestel--Leader graph of degree \(2r\) and its parameter & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:DLr]{\pageref*{def:DLr}}}\\[4pt]
+\(p(G,k)\), \(k\) & Critical probability at a general threshold \(k\) & \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}} & \mbox{\hyperref[def:pk]{\pageref*{def:pk}}}\\[4pt]
+\(F\), \(v\), \(\alpha(v)\), \(\beta(v)\) & Set of vertices, a vertex, and the numbers of its lower and upper neighbours in the set & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:alpha]{\pageref*{def:alpha}}}\\[4pt]
+\(\rho\) & Reflection of the levels & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:rho]{\pageref*{def:rho}}}\\[4pt]
+\(D(v)\), \(U(v)\), \(y\), \(i\) & Complete binary trees below and above \(v\), their strings and a coordinate & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:cones]{\pageref*{def:cones}}}\\[4pt]
+\(T_{vw}\), \(v\), \(w\) & Union of the trees at the two ends of the edge \(vw\) & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:T]{\pageref*{def:T}}}\\[4pt]
+\(H(Q;u,u',z,z')\), \(Q\), \(t\) & Fort built on a block \(Q\) between levels \(t\) and \(t+1\) & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:H]{\pageref*{def:H}}}\\[4pt]
+\(v\), \(v'\), \(w\), \(w'\), \(u\), \(u'\), \(z\), \(z'\) & Vertices of the block and the roots of the four trees & \mbox{\hyperref[sec:sets]{\ref*{sec:sets}}} & \mbox{\hyperref[def:H]{\pageref*{def:H}}}\\[4pt]
+\(\lambda_0\), \(\lambda_m\), \(m\), \(G\) & Weights of the two end levels of a fort \(G\) of \(B_m\) & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:lambda]{\pageref*{def:lambda}}}\\[4pt]
+\(\mu\), \(\nu\) & Numbers of vertices of \(G\) on the lower and upper side of a block & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:mu]{\pageref*{def:mu}}}\\[4pt]
+\(K_i\), \(G_i\), \(i\) & Copies of \(B_{m-1}\) and the parts of \(G\) in them & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:halves]{\pageref*{def:halves}}}\\[4pt]
+\(\tau_i\), \(\sigma_i\) & Integer logarithms of the top and bottom weights of \(G_i\) & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:tau]{\pageref*{def:tau}}}\\[4pt]
+\(c_t(h)\) & Level sizes of \(T_{vw}\) & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:ct]{\pageref*{def:ct}}}\\[4pt]
+\(n_h\), \(F\), \(t\) & Number of vertices of the fort \(F\) on level \(h\), and the level given by the proposition & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:nh]{\pageref*{def:nh}}}\\[4pt]
+\(K\), \(G\), \(y\) & Copy of \(B_m\) inside \(B_n\), the part of \(F\) in it and one of its vertices & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:K]{\pageref*{def:K}}}\\[4pt]
+\(h'\), \(a_h\) & Second level and the integer part of \(\log_2 n_h\) & \mbox{\hyperref[sec:weights]{\ref*{sec:weights}}} & \mbox{\hyperref[def:ah]{\pageref*{def:ah}}}\\[4pt]
+\(k\), \(F\) & Excess of \(|F|\) over \(s_n\) & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:k]{\pageref*{def:k}}}\\[4pt]
+\(d_h\) & Excess of \(n_h\) over \(c_t(h)\) & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:dh]{\pageref*{def:dh}}}\\[4pt]
+\(N\), \(\mathbb E\), \(\mathbb P\) & Number of level-\(0\) vertices with a vacant climbing path, expectation and probability & \mbox{\hyperref[sec:consequences]{\ref*{sec:consequences}}} & \mbox{\hyperref[def:N]{\pageref*{def:N}}}\\[4pt]
+\(b\), \(B_n^{(b)}\) & Alphabet size and the \(b\)-ary butterfly & \mbox{\hyperref[sec:open]{\ref*{sec:open}}} & \mbox{\hyperref[def:bary]{\pageref*{def:bary}}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}

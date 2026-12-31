@@ -1,0 +1,67 @@
+== minimum forts and forts of size f_n+2
+n=1 f_n=2 bound=4 nodes=5
+  minimal forts of size 2: 4
+  forts of size <= f_n: 4, predicted family: 4, equal: yes
+  forts T+1 vertex: 8, T+2 vertices: 4
+n=2 f_n=4 bound=6 nodes=22
+  minimal forts of size 4: 16
+  forts of size <= f_n: 16, predicted family: 16, equal: yes
+  forts T+1 vertex: 16, T+2 vertices: 32
+n=3 f_n=6 bound=8 nodes=95
+  minimal forts of size 6: 16
+  minimal forts of size 8: 96
+  forts of size <= f_n: 16, predicted family: 16, equal: yes
+  forts of size f_n+2 found: 96, unicyclic: 64, predicted: 96, equal: yes
+  forts T+1 vertex: 0, T+2 vertices: 0
+n=4 f_n=10 bound=12 nodes=634
+  minimal forts of size 10: 64
+  minimal forts of size 12: 256
+  forts of size <= f_n: 64, predicted family: 64, equal: yes
+  forts of size f_n+2 found: 256, unicyclic: 256, predicted: 256, equal: yes
+  forts T+1 vertex: 0, T+2 vertices: 0
+n=5 f_n=14 bound=16 nodes=2976
+  minimal forts of size 14: 64
+  minimal forts of size 16: 256
+  forts of size <= f_n: 64, predicted family: 64, equal: yes
+  forts of size f_n+2 found: 256, unicyclic: 256, predicted: 256, equal: yes
+  forts T+1 vertex: 0, T+2 vertices: 0
+n=6 f_n=22 bound=24 nodes=98790
+  minimal forts of size 22: 256
+  minimal forts of size 24: 1024
+  forts of size <= f_n: 256, predicted family: 256, equal: yes
+  forts of size f_n+2 found: 1024, unicyclic: 1024, predicted: 1024, equal: yes
+  forts T+1 vertex: 0, T+2 vertices: 0
+n=7 f_n=30 bound=32 nodes=1964058
+  minimal forts of size 30: 256
+  minimal forts of size 32: 1024
+  forts of size <= f_n: 256, predicted family: 256, equal: yes
+  forts of size f_n+2 found: 1024, unicyclic: 1024, predicted: 1024, equal: yes
+n=8 f_n=46 bound=48 nodes=2175618611
+  minimal forts of size 46: 1024
+  minimal forts of size 48: 4096
+  forts of size <= f_n: 1024, predicted family: 1024, equal: yes
+  forts of size f_n+2 found: 4096, unicyclic: 4096, predicted: 4096, equal: yes
+== inclusion-minimal forts of size at most f_n+4
+n=4 f_n=10 bound=14 nodes=2084
+  minimal forts of size 10: 64
+  minimal forts of size 12: 256
+n=5 f_n=14 bound=18 nodes=8333
+  minimal forts of size 14: 64
+  minimal forts of size 16: 256
+  minimal forts of size 18: 128
+n=6 f_n=22 bound=26 nodes=248296
+  minimal forts of size 22: 256
+  minimal forts of size 24: 1024
+n=7 f_n=30 bound=34 nodes=4474838
+  minimal forts of size 30: 256
+  minimal forts of size 32: 1024
+== q-ary butterflies
+q=3 n=1: min size 2, 9 forts; two-tree size 2, 9 two-tree sets; nodes=7
+q=3 n=2: min size 5, 135 forts; two-tree size 5, 54 two-tree sets; nodes=92
+q=3 n=3: min size 8, 81 forts; two-tree size 8, 81 two-tree sets; nodes=366
+q=3 n=4: min size 17, 1215 forts; two-tree size 17, 486 two-tree sets; nodes=69703
+q=3 n=5: min size 26, 729 forts; two-tree size 26, 729 two-tree sets; nodes=11550530
+q=4 n=2: min size 6, 896 forts; two-tree size 6, 128 two-tree sets; nodes=422
+q=4 n=3: min size 10, 256 forts; two-tree size 10, 256 two-tree sets; nodes=2115
+q=4 n=4: min size 26, 14336 forts; two-tree size 26, 2048 two-tree sets; nodes=268960604
+q=5 n=3: min size 12, 625 forts; two-tree size 12, 625 two-tree sets; nodes=9858
